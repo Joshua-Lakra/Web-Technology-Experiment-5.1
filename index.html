@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>BMI Calculator</h2>
+    <label>Weight (kg):</label><br>
+    <input type="number" id="weight" placeholder="Enter weight"><br>
+    <label>Height (meters):</label><br>
+    <input type="number" step="0.01" id="height" placeholder="Enter height"><br>
+    <button onclick="calculateBMI()">Calculate</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateBMI() {
+    let weight = parseFloat(document.getElementById('weight').value);
+    let height = parseFloat(document.getElementById('height').value);
+
+    if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        document.getElementById('result').innerHTML = "⚠ Please enter valid weight and height.";
+        return;
+    }
+
+    let bmi = weight / (height * height);
+    let status = "";
+
+    if (bmi < 18) {
+        status = "Underweight";
+    } else if (bmi >= 18 && bmi < 25) {
+        status = "Normal";
+    } else if (bmi >= 25 && bmi < 30) {
+        status = "Overweight";
+    } else {
+        status = "Obese";
+    }
+
+    document.getElementById('result').innerHTML =
+        `Your BMI is: <span style="color:blue;">${bmi.toFixed(2)}</span> <br> Status: <span style="color:green;">${status}</span>`;
+}
+</script>
+
+</body>
+</html>
